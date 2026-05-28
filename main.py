@@ -7,7 +7,7 @@ from src.data_cleaning.data_cleaning import clean_data
 from src.feature_engineering.feature_engineering import add_features
 
 data_path='data/Afficionado-Coffee-Roasters.xlsx'
-# get processed data function
+# -----get processed data function-----
 @st.cache_data
 def get_processed_data(path):
 
@@ -23,7 +23,7 @@ def get_processed_data(path):
     data=add_features(data)     # add new features
     return data
 
-# sales trend analysis
+# --------sales trend analysis------
 @st.cache_data
 def get_sales_trends(data):
     sales_trend_results={
@@ -37,7 +37,7 @@ def get_sales_trends(data):
 # print(sales_trends["daily_revenue_trends"])
 # print(sales_trends)
 
-#day_of_week performance analysis
+# ---------day_of_week performance analysis-------
 @st.cache_data
 def get_day_of_week_analysis(data):
     day_of_week_results={
@@ -47,7 +47,7 @@ def get_day_of_week_analysis(data):
     }
     return day_of_week_results
 
-# time of day demand analysis
+# -----time of day demand analysis------
 @st.cache_data
 def get_time_of_day_demand(data):
     time_of_day_demand_results={

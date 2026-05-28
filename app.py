@@ -374,7 +374,7 @@ sec_l_mon_avg_order_val = (
 formatted_s_date = second_last_month_s_date.strftime("%b %d")
 formatted_e_date = second_last_month_e_date.strftime("%b %d")
 
-# --------header selection------
+# ---------body header----------
 # ------------------------------
 st.markdown(
     """
@@ -398,144 +398,86 @@ st.markdown(
 )
 # --------KPI cards-------
 # ------------------------
-col1, col2, col3, col4 = st.columns(4)
-# ----------KPI 1----------
-with col1:
+
+kpi_list = [
+    {
+        "title": "Total Revenue",
+        "value": f"$ {total_revenue}",
+        "last": last_month_revenue,
+        "second_last": second_last_month_revenue,
+        "icon_bg": "#4CAF50",
+        "emoji": "💲",
+    },
+
+    {
+        "title": "Total Transactions",
+        "value": total_transactions,
+        "last": l_mon_tran_count,
+        "second_last": sec_l_mon_tran_count,
+        "icon_bg": "#3955a3",
+        "emoji": "💰",
+    },
+
+    {
+        "title": "Total Quantity",
+        "value": total_quantity,
+        "last": l_mon_qty,
+        "second_last": sec_l_mon_qty,
+        "icon_bg": "#661c7a",
+        "emoji": "☕",
+    },
+
+    {
+        "title": "Average Order Value",
+        "value": f"$ {avg_order_value}",
+        "last": l_mon_avg_order_val,
+        "second_last": sec_l_mon_avg_order_val,
+        "icon_bg": "#b38220",
+        "emoji": "🏷",
+    }
+]
+
+cols = st.columns(len(kpi_list))
+
+for col, kpi in zip(cols, kpi_list):
+
+    # -------KPI change calculation---------
     kpi_change_val, icon, color = kpi_change(
-        last_month_revenue, second_last_month_revenue
+        kpi["last"],
+        kpi["second_last"]
     )
-
-    st.markdown(
-        f"""
-    <div class="kpi-card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div>
-                <div class="kpi-title">
-                    Total Revenue
-                </div>
-                <div class="kpi-value">
-                    $ {total_revenue}
-                </div>
-                <div class="kpi-change">
-                    <span style="margin-right:10px;color:{color}">
-                    {icon} {kpi_change_val}%
-                    </span>
-                    <span style="color:grey;">
-                    vs {formatted_s_date} - {formatted_e_date}
-                    </span>
-                </div>
-            </div>
-            <div class="icon-circle">
-                💲
-            </div>
-        </div>
-    </div>
-    """,
-        unsafe_allow_html=True,
-    )
-
-# ----------KPI 2----------
-with col2:
-
-    kpi_change_val, icon, color = kpi_change(l_mon_tran_count, sec_l_mon_tran_count)
-
-    st.markdown(
-        f"""
-    <div class="kpi-card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div>
-                <div class="kpi-title">
-                    Total Transactions
-                </div>
-                <div class="kpi-value">
-                    {total_transactions}
-                </div>
-                <div class="kpi-change">
-                    <span style="margin-right:10px;color:{color}">
-                    {icon} {kpi_change_val}%
-                    </span>
-                    <span style="color:grey;">
-                    vs {formatted_s_date} - {formatted_e_date}
-                    </span>
+    with col:
+        st.markdown(
+            f"""
+            <div class="kpi-card">
+                <div style="display:flex;
+                    justify-content:space-between;
+                    align-items:center;">
+                    <div>
+                        <div class="kpi-title">
+                            {kpi["title"]}
+                        </div>
+                        <div class="kpi-value">
+                            {kpi["value"]}
+                        </div>
+                        <div class="kpi-change">
+                            <span style="margin-right:10px;color:{color}">
+                                {icon} {kpi_change_val}%
+                            </span>
+                            <span style="color:grey;">
+                                vs {formatted_s_date} - {formatted_e_date}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="icon-circle"
+                        style="background:{kpi['icon_bg']};">
+                        {kpi["emoji"]}
+                    </div>
                 </div>
             </div>
-            <div class="icon-circle" style="background:#3955a3;">
-                💰
-            </div>
-        </div>
-    </div>
-    """,
-        unsafe_allow_html=True,
-    )
-
-# ----------KPI 3----------
-with col3:
-
-    kpi_change_val, icon, color = kpi_change(l_mon_qty, sec_l_mon_qty)
-
-    st.markdown(
-        f"""
-    <div class="kpi-card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div>
-                <div class="kpi-title">
-                    Total Quantity
-                </div>
-                <div class="kpi-value">
-                    {total_quantity}
-                </div>
-                <div class="kpi-change">
-                    <span style="margin-right:10px;color:{color}">
-                    {icon} {kpi_change_val}%
-                    </span>
-                    <span style="color:grey;">
-                    vs {formatted_s_date} - {formatted_e_date}
-                    </span>
-                </div>
-            </div>
-            <div class="icon-circle" style="background:#661c7a;">
-                ☕
-            </div>
-        </div>
-    </div>
-    """,
-        unsafe_allow_html=True,
-    )
-
-# ----------KPI 4----------
-with col4:
-
-    kpi_change_val, icon, color = kpi_change(
-        l_mon_avg_order_val, sec_l_mon_avg_order_val
-    )
-    st.markdown(
-        f"""
-    <div class="kpi-card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div>
-                <div class="kpi-title">
-                    Average Order Value
-                </div>
-                <div class="kpi-value">
-                    $ {avg_order_value}
-                </div>
-                <div class="kpi-change">
-                    <span style="margin-right:10px;color:{color}">
-                    {icon} {kpi_change_val}%
-                    </span>
-                    <span style="color:grey;">
-                    vs {formatted_s_date} - {formatted_e_date}
-                    </span>
-                </div>
-            </div>
-            <div class="icon-circle" style="background:#b38220;">
-                🏷
-            </div>
-        </div>
-    </div>
-    """,
-        unsafe_allow_html=True,
-    )
+            """,
+            unsafe_allow_html=True,
+        )
 
 # -------chart first row------
 # ----------------------------
